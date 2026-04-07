@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Plant Finder</title>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en', 
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    
+    <style>
+        :root {
+            --primary-green: #2D5A27;
+            --accent-gold: #D4AF37;
+            --bg-light: #F4F7F4;
+        }
+
+        body { font-family: 'Helvetica', sans-serif; background: var(--bg-light); padding: 40px 20px; }
+        .container { max-width: 800px; margin: auto; }
+
+        /* Style for the Translate Dropdown */
+        #google_translate_element {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .header { text-align: center; margin-bottom: 30px; color: var(--primary-green); }
+
+        .filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .input-group { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        label { font-weight: bold; color: var(--primary-green); }
+        input, select { padding: 12px; border: 2px solid #eee; border-radius: 8px; }
+
+        .plant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            border-top: 4px solid var(--accent-gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .price { font-weight: bold; color: var(--accent-gold); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="google_translate_element"></div>
+
+    <div class="header">
+        <h1>Find Your Perfect Plant</h1>
+        <p>Type a range like 10-50 and choose a room.</p>
+    </div>
+
+    <div class="filter-section">
+        <div class="input-group">
+            <label>Price Range ($)</label>
+            <input type="text" id="rangeInput" value="10-50" oninput="updateView()">
+        </div>
+        <div class="input-group">
+            <label>Choose a Place</label>
+            <select id="roomInput" onchange="updateView()">
+                <option value="Office">Office</option>
+                <option value="Bedroom">Bedroom</option>
+                <option value="Livingroom">Livingroom</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="plant-grid" id="grid"></div>
+</div>
+
+<script>
+    const plants = [
+        { name: "Snake Plant", price: 15, room: "Office" },
+        { name: "Rubber Tree", price: 40, room: "Office" },
+        { name: "Peace Lily", price: 20, room: "Bedroom" },
+        { name: "Lavender", price: 12, room: "Bedroom" },
+        { name: "Monstera", price: 45, room: "Livingroom" },
+        { name: "Spider Plant", price: 18, room: "Livingroom" }
+    ];
+
+    function updateView() {
+        const room = document.getElementById('roomInput').value;
+        const rangeText = document.getElementById('rangeInput').value;
+        const parts = rangeText.split('-');
+        const min = parseFloat(parts[0]) || 0;
+        const max = parseFloat(parts[1]) || 999;
+
+        const filtered = plants.filter(p => p.room === room && p.price >= min && p.price <= max);
+        
+        const grid = document.getElementById('grid');
+        grid.innerHTML = '';
+        
+        filtered.forEach(p => {
+            grid.innerHTML += `
+                <div class="card">
+                    <div class="price">$${p.price}</div>
+                    <h3>${p.name}</h3>
+                    <p>${p.room}</p>
+                </div>
+            `;
+        });
+    }
+
+    updateView();
+</script>
+
+</body>
+</html>
